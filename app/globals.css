@@ -1,0 +1,224 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ================================================================
+ * AuctionCloud DS — Design Tokens
+ * Palette: 5 colors max
+ *   1. #E87C3E  brand amber-orange
+ *   2. #0A0A0B  background
+ *   3. #111113  surface / card
+ *   4. #27272A  border / secondary
+ *   5. #FAFAFA  foreground
+ * ================================================================ */
+:root {
+  --background: #0A0A0B;
+  --foreground: #FAFAFA;
+
+  --card: #111113;
+  --card-foreground: #FAFAFA;
+  --popover: #111113;
+  --popover-foreground: #FAFAFA;
+
+  --primary: #E87C3E;
+  --primary-foreground: #0A0A0B;
+
+  --secondary: #1C1C1F;
+  --secondary-foreground: #FAFAFA;
+
+  --muted: #18181B;
+  --muted-foreground: #71717A;
+
+  --accent: #27272A;
+  --accent-foreground: #FAFAFA;
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #FAFAFA;
+
+  --border: #27272A;
+  --input: #27272A;
+  --ring: #E87C3E;
+
+  --brand: #E87C3E;
+  --brand-dim: #C4612A;
+  --brand-glow: rgba(232, 124, 62, 0.10);
+  --surface: #111113;
+  --surface-hover: #18181B;
+
+  --chart-1: #E87C3E;
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  --radius: 0.5rem;
+
+  --sidebar: #111113;
+  --sidebar-foreground: #FAFAFA;
+  --sidebar-primary: #E87C3E;
+  --sidebar-primary-foreground: #0A0A0B;
+  --sidebar-accent: #1C1C1F;
+  --sidebar-accent-foreground: #FAFAFA;
+  --sidebar-border: #27272A;
+  --sidebar-ring: #E87C3E;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* ── Doc Prose Styles ──────────────────────────────────────────── */
+.doc-content h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+}
+.doc-content h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+}
+.doc-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+.doc-content h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.4rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.doc-content p {
+  line-height: 1.75;
+  color: var(--muted-foreground);
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+}
+.doc-content ul,
+.doc-content ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.doc-content li {
+  line-height: 1.75;
+  color: var(--muted-foreground);
+  margin-bottom: 0.35rem;
+  font-size: 0.9375rem;
+}
+.doc-content strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.doc-content code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.15em 0.45em;
+  border-radius: 4px;
+  color: var(--brand);
+}
+.doc-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+}
+.doc-content th {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+}
+.doc-content td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.doc-content tr:hover td {
+  background: var(--surface-hover);
+}
+.doc-content blockquote {
+  border-left: 3px solid var(--brand);
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
+  color: var(--muted-foreground);
+  background: var(--brand-glow);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.doc-content blockquote strong {
+  color: var(--brand);
+}
